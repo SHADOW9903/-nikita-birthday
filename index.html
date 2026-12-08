@@ -118,7 +118,6 @@ nav button.active{background:#e8b9dc;color:#321a36}
 .viewer-box{width:min(500px,100%);text-align:center}
 .viewer-box img{max-width:100%;max-height:55vh;object-fit:contain;border-radius:12px}
 .viewer-controls{display:flex;align-items:center;justify-content:center;gap:25px;margin:15px}
-.timeline{text-align:left;border-left:1px solid var(--purple);margin:25px 0;padding-left:22px}
 .event{position:relative;margin:25px 0}
 .event:before{content:'♡';position:absolute;left:-32px;color:var(--pink)}
 .date{font-size:10px;letter-spacing:2px;color:var(--purple)}
@@ -156,30 +155,71 @@ nav button.active{background:#e8b9dc;color:#321a36}
 <nav>
  <button onclick="show('birthday')">🎂 Birthday</button>
  <button onclick="show('gallery')">🌸 Gallery</button>
- <button onclick="show('timeline')">♡ Memories</button>
  <button onclick="show('letter')">💌 Your letter</button>
 </nav>
 
 <section class="card hidden" id="birthday">
- <div class="eyebrow">Today belongs to you</div>
+ <div class="eyebrow">Today is all about you, beautiful</div>
+ <div class="balloons">🎈 🌷 🎀 🌷 🎈</div>
  <div class="cake">🎂</div>
  <h1>Happy Birthday!</h1>
- <div class="subtitle">To the lovely Nikita ♡</div>
+ <div class="subtitle">To the sweetest birthday girl, Nikita ♡</div>
  <div class="divider"></div>
+
  <p class="message">
-  Happy 17th Birthday!<br><br>
-  I hope today brings you the biggest smiles, the sweetest surprises,
-  the prettiest memories and more happiness than you can imagine.<br><br>
-  Keep being wonderfully you. The world is brighter with you in it. ♡
+  Happy 17th Birthday, Nikita! 💗<br><br>
+  Today is all about celebrating someone incredibly special.
+  Someone whose smile deserves its own little universe
+  and whose happiness deserves all the stars in the sky.<br><br>
+  I hope your day is filled with beautiful surprises,
+  endless laughter, delicious cake, pretty flowers
+  and all the happiness your heart can hold.<br><br>
+  I hope this new chapter brings you closer to every dream
+  you've ever whispered to yourself. May you discover
+  new things, experience wonderful adventures and
+  collect countless reasons to smile.<br><br>
+  Never change the lovely little things that make you YOU.
+  Your quirks, your smile, your personality and all those
+  tiny details that make you so wonderfully unique.<br><br>
+  If today I could wrap up every beautiful thing in the world
+  and put it in a gift box for you, I genuinely would.
+  Because you deserve nothing less than extraordinary.<br><br>
+  So today, eat that extra slice of cake,
+  enjoy every little surprise, take a thousand pictures
+  and let yourself feel like the princess you are.<br><br>
+  Happy Birthday, my favourite birthday girl. ♡
  </p>
+
+ <div class="divider"></div>
+ <h2>A little box of wishes 🎁</h2>
+
  <div class="wishes">
-  <div class="wish"><span>🌷</span><p>A year full of beautiful beginnings</p></div>
-  <div class="wish"><span>✨</span><p>Dreams that find their way to you</p></div>
-  <div class="wish"><span>🎀</span><p>Little surprises and lovely moments</p></div>
-  <div class="wish"><span>💗</span><p>All the happiness your heart can hold</p></div>
+  <div class="wish"><span>🌷</span><p>A year filled with beautiful beginnings.</p></div>
+  <div class="wish"><span>✨</span><p>Dreams that turn into wonderful realities.</p></div>
+  <div class="wish"><span>🎀</span><p>Little surprises on ordinary days.</p></div>
+  <div class="wish"><span>💗</span><p>More love and happiness than you can imagine.</p></div>
+  <div class="wish"><span>🦋</span><p>New adventures and unforgettable experiences.</p></div>
+  <div class="wish"><span>👑</span><p>A thousand reasons to feel special every day.</p></div>
  </div>
- <button class="btn" onclick="show('gallery')">Explore your gallery ♡</button>
- <div class="footer">CHAPTER 17 · YOUR DAY · YOUR MAGIC</div>
+
+ <div class="divider"></div>
+ <div class="cake">🧁</div>
+ <h2>One birthday wish for you</h2>
+ <p class="message">
+  May you always have something to look forward to,
+  someone to laugh with, dreams to chase
+  and beautiful reasons to love life.<br><br>
+  And whenever life feels ordinary,
+  may something magical find its way to you. ✨
+ </p>
+
+ <div class="balloons">🎈 💗 🎈</div>
+
+ <button class="btn" onclick="celebrate()">Celebrate YOU! 🎉</button>
+ <br>
+ <button class="btn outline" onclick="show('gallery')">Explore your gallery ♡</button>
+
+ <div class="footer">CHAPTER 17 · ALL ABOUT NIKITA · MADE WITH LOVE</div>
 </section>
 
 <section class="card hidden" id="gallery">
@@ -197,28 +237,7 @@ nav button.active{background:#e8b9dc;color:#321a36}
  <div class="footer">EVERY PICTURE LOOKS BETTER WITH YOU IN IT</div>
 </section>
 
-<section class="card hidden" id="timeline">
- <div class="eyebrow">A few little chapters</div>
- <h2>Lovely memories ♡</h2>
- <div class="timeline">
-  <div class="event">
-   <div class="date">6 JUNE 2023</div>
-   <h3>The Beginning</h3>
-   <p class="message">The day our story officially began. We didn't know what the future held, but that day became the beginning of something meaningful.</p>
-  </div>
-  <div class="event">
-   <div class="date">A MEMORY TO REMEMBER</div>
-   <h3>Operation: Busted! 🤭</h3>
-   <p class="message">One unexpected school discovery and a memory we'll probably laugh about forever.</p>
-  </div>
-  <div class="event">
-   <div class="date">TODAY</div>
-   <h3>Your special day</h3>
-   <p class="message">Another year of you being you. And that is worth celebrating. ♡</p>
-  </div>
- </div>
- <div class="footer">A FEW CHAPTERS · MANY MORE TO COME</div>
-</section>
+
 
 <section class="card hidden" id="letter">
  <div class="eyebrow">A birthday note, just for you</div>
@@ -384,7 +403,7 @@ function show(id){
  const target=document.getElementById(id);
  if(target)target.classList.remove('hidden');
  document.querySelectorAll('nav button').forEach(button=>{
-  const match=id==='birthday'?'birthday':id==='gallery'?'gallery':id==='letter'?'letter':id==='timeline'?'memories':'';
+  const match=id==='birthday'?'birthday':id==='gallery'?'gallery':id==='letter'?'letter':'';
   button.classList.toggle('active',!!match&&button.textContent.toLowerCase().includes(match));
  });
  if(id==='finale')celebrate();
